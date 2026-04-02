@@ -1,0 +1,327 @@
+
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Niroj Lageju - Vlogger Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    .font-syne { font-family: 'Syne', sans-serif; }
+    .font-mono { font-family: 'Space Mono', monospace; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(3deg); }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      70% { transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes glow {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.3); }
+    }
+    .animate-float { animation: float 4s ease-in-out infinite; }
+    .animate-slide-up { animation: slideUp 0.8s ease-out forwards; }
+    .animate-pop { animation: popIn 0.6s ease-out forwards; }
+    .animate-marquee { animation: marquee 20s linear infinite; }
+    .animate-glow { animation: glow 3s ease-in-out infinite; }
+
+    .stagger-1 { animation-delay: 0.1s; opacity: 0; }
+    .stagger-2 { animation-delay: 0.25s; opacity: 0; }
+    .stagger-3 { animation-delay: 0.4s; opacity: 0; }
+    .stagger-4 { animation-delay: 0.55s; opacity: 0; }
+    .stagger-5 { animation-delay: 0.7s; opacity: 0; }
+
+    .skill-card:hover { transform: translateY(-8px) scale(1.03); }
+    .skill-card { transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+    .stat-item:hover .stat-num { transform: scale(1.15); }
+    .stat-num { transition: transform 0.3s ease; }
+
+    .emoji-bg { position: absolute; font-size: 2.5rem; opacity: 0.12; pointer-events: none; }
+
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255, 58, 94, 0.4); }
+    .cta-btn { transition: all 0.3s ease; }
+
+    .section-divider {
+      height: 4px;
+      border-radius: 2px;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto" style="background-color: #0d0d0d; color: #f0f0f0;"><!-- Floating Emojis Background -->
+   <div class="emoji-bg" style="top:5%;left:8%;">
+    😂
+   </div>
+   <div class="emoji-bg animate-float" style="top:12%;right:10%;animation-delay:1s;">
+    🎬
+   </div>
+   <div class="emoji-bg" style="top:35%;left:4%;">
+    🔥
+   </div>
+   <div class="emoji-bg animate-float" style="top:55%;right:6%;animation-delay:2s;">
+    😜
+   </div>
+   <div class="emoji-bg" style="top:75%;left:12%;">
+    🎤
+   </div>
+   <div class="emoji-bg animate-float" style="top:88%;right:15%;animation-delay:0.5s;">
+    ⭐
+   </div><!-- HERO -->
+   <header class="relative w-full flex flex-col items-center justify-center text-center px-6 py-24 md:py-32"><!-- Avatar -->
+    <div class="animate-slide-up stagger-1 mb-6">
+     <div class="w-36 h-36 md:w-44 md:h-44 rounded-full flex items-center justify-center text-6xl md:text-7xl animate-float" style="background: linear-gradient(135deg, #ff3a5e, #ff9f43); box-shadow: 0 0 50px rgba(255,58,94,0.3);">
+      🎥
+     </div>
+    </div>
+    <p class="animate-slide-up stagger-2 font-mono text-sm tracking-widest uppercase mb-3" style="color: #ff9f43;">Future No.1 Vlogger</p>
+    <h1 id="heroName" class="animate-slide-up stagger-3 font-syne font-800 text-5xl md:text-7xl lg:text-8xl leading-none tracking-tight" style="background: linear-gradient(135deg, #ffffff, #ff3a5e); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Niroj Lageju</h1>
+    <p id="heroTagline" class="animate-slide-up stagger-4 font-syne text-lg md:text-xl mt-5 max-w-xl leading-relaxed" style="color: #a0a0a0;">Making the world laugh, one vlog at a time 😂🔥</p>
+    <div class="animate-slide-up stagger-5 flex gap-4 mt-8"><a href="#about" class="cta-btn font-syne font-700 px-8 py-3 rounded-full text-white text-sm uppercase tracking-wider" style="background: linear-gradient(135deg, #ff3a5e, #ff6b3a);"> Know Me </a> <a href="#skills" class="cta-btn font-mono px-8 py-3 rounded-full text-sm uppercase tracking-wider border-2" style="border-color: #ff3a5e; color: #ff3a5e;"> My Skills </a>
+    </div>
+   </header><!-- Scrolling Marquee -->
+   <div class="w-full overflow-hidden py-4" style="background-color: #ff3a5e;">
+    <div class="animate-marquee whitespace-nowrap font-syne font-700 text-lg" style="color: #0d0d0d; width: max-content;"><span>🎬 VLOGGER &nbsp;•&nbsp; 😂 COMEDIAN &nbsp;•&nbsp; 🎤 ENTERTAINER &nbsp;•&nbsp; 💻 CS STUDENT &nbsp;•&nbsp; 🔥 CONTENT CREATOR &nbsp;•&nbsp; ⭐ FUTURE #1 &nbsp;•&nbsp; </span> <span>🎬 VLOGGER &nbsp;•&nbsp; 😂 COMEDIAN &nbsp;•&nbsp; 🎤 ENTERTAINER &nbsp;•&nbsp; 💻 CS STUDENT &nbsp;•&nbsp; 🔥 CONTENT CREATOR &nbsp;•&nbsp; ⭐ FUTURE #1 &nbsp;•&nbsp; </span>
+    </div>
+   </div><!-- ABOUT -->
+   <section id="about" class="w-full px-6 md:px-16 py-20 max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-8">
+     <div class="section-divider w-12" style="background: #ff3a5e;"></div>
+     <p class="font-mono text-xs uppercase tracking-widest" style="color: #ff9f43;">About Me</p>
+    </div>
+    <h2 class="font-syne font-800 text-3xl md:text-5xl mb-8" style="color: #ffffff;">The Guy Who Makes<br><span style="color: #ff3a5e;">Everyone Laugh</span> 😄</h2>
+    <div class="grid md:grid-cols-2 gap-10">
+     <div>
+      <p id="aboutText" class="font-syne text-base leading-relaxed mb-6" style="color: #b0b0b0;">Hey there! I'm Niroj Lageju — a +2 Computer Science student, aspiring vlogger, and full-time entertainer. My superpower? Making people laugh until their stomachs hurt! Whether it's cracking jokes, telling stories, or just being my naturally hilarious self — entertainment is in my blood.</p>
+      <div class="flex items-center gap-3 px-5 py-4 rounded-xl" style="background-color: #1a1a1a; border-left: 4px solid #ff9f43;"><span class="text-2xl">🎓</span>
+       <div>
+        <p class="font-mono text-xs uppercase" style="color: #ff9f43;">Currently Studying At</p>
+        <p id="collegeName" class="font-syne font-700 text-sm" style="color: #ffffff;">Seabird International College</p>
+       </div>
+      </div>
+     </div>
+     <div class="grid grid-cols-2 gap-4">
+      <div class="stat-item text-center p-6 rounded-2xl" style="background-color: #1a1a1a;">
+       <p class="stat-num font-syne font-800 text-4xl" style="color: #ff3a5e;">∞</p>
+       <p class="font-mono text-xs mt-2" style="color: #808080;">Laughs Created</p>
+      </div>
+      <div class="stat-item text-center p-6 rounded-2xl" style="background-color: #1a1a1a;">
+       <p class="stat-num font-syne font-800 text-4xl" style="color: #ff9f43;">🔜</p>
+       <p class="font-mono text-xs mt-2" style="color: #808080;">Vlog #1 Rank</p>
+      </div>
+      <div class="stat-item text-center p-6 rounded-2xl" style="background-color: #1a1a1a;">
+       <p class="stat-num font-syne font-800 text-4xl" style="color: #ff3a5e;">💯</p>
+       <p class="font-mono text-xs mt-2" style="color: #808080;">Dedication</p>
+      </div>
+      <div class="stat-item text-center p-6 rounded-2xl" style="background-color: #1a1a1a;">
+       <p class="stat-num font-syne font-800 text-4xl" style="color: #ff9f43;">24/7</p>
+       <p class="font-mono text-xs mt-2" style="color: #808080;">Comedy Mode</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- SKILLS -->
+   <section id="skills" class="w-full px-6 md:px-16 py-20 max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-8">
+     <div class="section-divider w-12" style="background: #ff3a5e;"></div>
+     <p class="font-mono text-xs uppercase tracking-widest" style="color: #ff9f43;">What I Do Best</p>
+    </div>
+    <h2 class="font-syne font-800 text-3xl md:text-5xl mb-12" style="color: #ffffff;">Skills &amp; <span style="color: #ff3a5e;">Superpowers</span> ⚡</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+     <div class="skill-card p-6 rounded-2xl cursor-default" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;"><span class="text-4xl block mb-4">😂</span>
+      <h3 class="font-syne font-700 text-lg mb-2" style="color: #ffffff;">Comedy &amp; Humor</h3>
+      <p class="font-mono text-xs" style="color: #808080;">Natural-born comedian who can turn any situation into a laugh riot</p>
+      <div class="mt-4 h-2 rounded-full overflow-hidden" style="background-color: #2a2a2a;">
+       <div class="h-full rounded-full animate-glow" style="width: 98%; background: linear-gradient(90deg, #ff3a5e, #ff9f43);"></div>
+      </div>
+     </div>
+     <div class="skill-card p-6 rounded-2xl cursor-default" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;"><span class="text-4xl block mb-4">🎤</span>
+      <h3 class="font-syne font-700 text-lg mb-2" style="color: #ffffff;">Talking Skills</h3>
+      <p class="font-mono text-xs" style="color: #808080;">Can talk about anything for hours and keep people hooked &amp; entertained</p>
+      <div class="mt-4 h-2 rounded-full overflow-hidden" style="background-color: #2a2a2a;">
+       <div class="h-full rounded-full animate-glow" style="width: 95%; background: linear-gradient(90deg, #ff3a5e, #ff9f43); animation-delay: 0.5s;"></div>
+      </div>
+     </div>
+     <div class="skill-card p-6 rounded-2xl cursor-default" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;"><span class="text-4xl block mb-4">🎬</span>
+      <h3 class="font-syne font-700 text-lg mb-2" style="color: #ffffff;">Vlogging</h3>
+      <p class="font-mono text-xs" style="color: #808080;">Creating entertaining video content that connects with people</p>
+      <div class="mt-4 h-2 rounded-full overflow-hidden" style="background-color: #2a2a2a;">
+       <div class="h-full rounded-full animate-glow" style="width: 90%; background: linear-gradient(90deg, #ff3a5e, #ff9f43); animation-delay: 1s;"></div>
+      </div>
+     </div>
+     <div class="skill-card p-6 rounded-2xl cursor-default" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;"><span class="text-4xl block mb-4">🧠</span>
+      <h3 class="font-syne font-700 text-lg mb-2" style="color: #ffffff;">Computer Science</h3>
+      <p class="font-mono text-xs" style="color: #808080;">+2 CS student blending tech knowledge with creative content</p>
+      <div class="mt-4 h-2 rounded-full overflow-hidden" style="background-color: #2a2a2a;">
+       <div class="h-full rounded-full animate-glow" style="width: 85%; background: linear-gradient(90deg, #ff3a5e, #ff9f43); animation-delay: 1.5s;"></div>
+      </div>
+     </div>
+     <div class="skill-card p-6 rounded-2xl cursor-default" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;"><span class="text-4xl block mb-4">🤝</span>
+      <h3 class="font-syne font-700 text-lg mb-2" style="color: #ffffff;">People Person</h3>
+      <p class="font-mono text-xs" style="color: #808080;">Instantly vibes with anyone — the ultimate social butterfly</p>
+      <div class="mt-4 h-2 rounded-full overflow-hidden" style="background-color: #2a2a2a;">
+       <div class="h-full rounded-full animate-glow" style="width: 96%; background: linear-gradient(90deg, #ff3a5e, #ff9f43); animation-delay: 2s;"></div>
+      </div>
+     </div>
+     <div class="skill-card p-6 rounded-2xl cursor-default" style="background-color: #1a1a1a; border: 1px solid #2a2a2a;"><span class="text-4xl block mb-4">✨</span>
+      <h3 class="font-syne font-700 text-lg mb-2" style="color: #ffffff;">Creative Thinking</h3>
+      <p class="font-mono text-xs" style="color: #808080;">Always cooking up fresh, unique ideas for the next viral content</p>
+      <div class="mt-4 h-2 rounded-full overflow-hidden" style="background-color: #2a2a2a;">
+       <div class="h-full rounded-full animate-glow" style="width: 92%; background: linear-gradient(90deg, #ff3a5e, #ff9f43); animation-delay: 2.5s;"></div>
+      </div>
+     </div>
+    </div>
+   </section><!-- JOURNEY -->
+   <section class="w-full px-6 md:px-16 py-20 max-w-5xl mx-auto">
+    <div class="flex items-center gap-3 mb-8">
+     <div class="section-divider w-12" style="background: #ff3a5e;"></div>
+     <p class="font-mono text-xs uppercase tracking-widest" style="color: #ff9f43;">The Journey</p>
+    </div>
+    <h2 class="font-syne font-800 text-3xl md:text-5xl mb-12" style="color: #ffffff;">Road to <span style="color: #ff3a5e;">#1</span> 🚀</h2>
+    <div class="relative pl-8 border-l-2" style="border-color: #2a2a2a;">
+     <div class="mb-10 relative">
+      <div class="absolute -left-[2.6rem] w-5 h-5 rounded-full" style="background: #ff3a5e; box-shadow: 0 0 15px rgba(255,58,94,0.5);"></div>
+      <p class="font-mono text-xs mb-1" style="color: #ff9f43;">NOW</p>
+      <h3 class="font-syne font-700 text-lg" style="color: #ffffff;">The Beginning 🎬</h3>
+      <p class="font-mono text-xs mt-1" style="color: #808080;">Studying CS at Seabird International College while building the vlog dream</p>
+     </div>
+     <div class="mb-10 relative">
+      <div class="absolute -left-[2.6rem] w-5 h-5 rounded-full" style="background: #2a2a2a; border: 2px solid #ff9f43;"></div>
+      <p class="font-mono text-xs mb-1" style="color: #555;">NEXT UP</p>
+      <h3 class="font-syne font-700 text-lg" style="color: #b0b0b0;">Going Viral 🔥</h3>
+      <p class="font-mono text-xs mt-1" style="color: #606060;">Content that breaks the internet and makes millions laugh</p>
+     </div>
+     <div class="mb-10 relative">
+      <div class="absolute -left-[2.6rem] w-5 h-5 rounded-full" style="background: #2a2a2a; border: 2px solid #555;"></div>
+      <p class="font-mono text-xs mb-1" style="color: #555;">THE DREAM</p>
+      <h3 class="font-syne font-700 text-lg" style="color: #b0b0b0;">No.1 Vlogger 👑</h3>
+      <p class="font-mono text-xs mt-1" style="color: #606060;">The ultimate goal — becoming the most loved vlogger out there</p>
+     </div>
+    </div>
+   </section><!-- CTA / FOOTER -->
+   <footer class="w-full px-6 md:px-16 py-20 text-center">
+    <div class="max-w-2xl mx-auto p-10 rounded-3xl" style="background: linear-gradient(135deg, #1a1a1a, #0d0d0d); border: 1px solid #2a2a2a;">
+     <p class="text-5xl mb-4">🎬</p>
+     <h2 class="font-syne font-800 text-3xl md:text-4xl mb-3" style="color: #ffffff;">Stay Tuned!</h2>
+     <p class="font-mono text-sm mb-8" style="color: #808080;">Big things are coming. The journey to #1 has just begun.</p>
+     <div class="flex justify-center gap-4 flex-wrap"><button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})" class="cta-btn font-syne font-700 px-8 py-3 rounded-full text-white text-sm" style="background: linear-gradient(135deg, #ff3a5e, #ff6b3a);"> About Niroj </button>
+     </div>
+    </div>
+    <p class="font-mono text-xs mt-10" style="color: #404040;">© 2025 Niroj Lageju • Future #1 Vlogger • Built with ❤️ &amp; 😂</p>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#0d0d0d',
+      card_color: '#1a1a1a',
+      text_color: '#f0f0f0',
+      accent_color: '#ff3a5e',
+      secondary_accent: '#ff9f43',
+      font_family: 'Syne',
+      font_size: 16,
+      hero_name: 'Niroj Lageju',
+      hero_tagline: 'Making the world laugh, one vlog at a time 😂🔥',
+      about_text: "Hey there! I'm Niroj Lageju — a +2 Computer Science student, aspiring vlogger, and full-time entertainer. My superpower? Making people laugh until their stomachs hurt! Whether it's cracking jokes, telling stories, or just being my naturally hilarious self — entertainment is in my blood.",
+      college_name: 'Seabird International College'
+    };
+
+    function applyConfig(config) {
+      const c = { ...defaultConfig, ...config };
+      const app = document.getElementById('app');
+      app.style.backgroundColor = c.background_color;
+      app.style.color = c.text_color;
+
+      // Cards
+      document.querySelectorAll('.skill-card, .stat-item > :first-child, [style*="background-color: #1a1a1a"]').forEach(el => {
+        if (el.style.backgroundColor) el.style.backgroundColor = c.card_color;
+      });
+
+      // Accent
+      document.querySelectorAll('.section-divider').forEach(el => el.style.background = c.accent_color);
+
+      // Font
+      const fontStack = ${c.font_family}, sans-serif;
+      document.querySelectorAll('.font-syne').forEach(el => el.style.fontFamily = fontStack);
+
+      // Font size
+      const base = c.font_size;
+      const heroName = document.getElementById('heroName');
+      const heroTagline = document.getElementById('heroTagline');
+      const aboutText = document.getElementById('aboutText');
+      const collegeName = document.getElementById('collegeName');
+
+      if (heroName) {
+        heroName.textContent = c.hero_name;
+        heroName.style.fontSize = ${base * 3.5}px;
+      }
+      if (heroTagline) {
+        heroTagline.textContent = c.hero_tagline;
+        heroTagline.style.fontSize = ${base * 1.25}px;
+      }
+      if (aboutText) {
+        aboutText.textContent = c.about_text;
+        aboutText.style.fontSize = ${base}px;
+      }
+      if (collegeName) {
+        collegeName.textContent = c.college_name;
+      }
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => applyConfig(config),
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.card_color || defaultConfig.card_color, set: (v) => { config.card_color = v; window.elementSdk.setConfig({ card_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.accent_color || defaultConfig.accent_color, set: (v) => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } },
+          { get: () => config.secondary_accent || defaultConfig.secondary_accent, set: (v) => { config.secondary_accent = v; window.elementSdk.setConfig({ secondary_accent: v }); } }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['hero_name', config.hero_name || defaultConfig.hero_name],
+        ['hero_tagline', config.hero_tagline || defaultConfig.hero_tagline],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['college_name', config.college_name || defaultConfig.college_name]
+      ])
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e4c62a9140d7f58',t:'MTc3NDkyODk3OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
